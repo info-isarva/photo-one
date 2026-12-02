@@ -51,93 +51,95 @@ export function PreviewCheckout() {
     router.push(`/dashboard?ref=${encodeURIComponent(app.publicRef)}`);
   }
 
+  const rows = [
+    { label: "Document", value: `${document.name} · ${document.size}` },
+    { label: "Background", value: document.background },
+    { label: "Applicant", value: applicant?.fullName ?? "—" },
+    { label: "Retakes", value: "1 free included" },
+    { label: "Pack", value: `AED ${pack.toFixed(2)}` },
+    { label: "VAT", value: `AED ${vat.toFixed(2)}` },
+  ];
+
   return (
-    <div className="mx-auto max-w-4xl px-6 py-10 lg:px-12">
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="panel overflow-hidden rounded-xl">
-          <div className="relative aspect-square bg-surface-container">
-            {loading ? (
-              <div className="absolute inset-0 grid place-items-center text-sm text-muted">
-                Loading preview…
+    <div className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
+      <div className="grid items-stretch gap-5 overflow-hidden rounded-3xl border border-line/50 bg-white shadow-[0_24px_60px_-28px_rgba(13,148,136,0.28)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-0">
+        {/* Preview */}
+        <div className="flex min-w-0 flex-col border-line/40 lg:border-r">
+          <div className="relative flex flex-1 items-center justify-center bg-surface-low px-6 py-8 sm:px-8 sm:py-10">
+            <div className="relative w-full max-w-[320px] overflow-hidden rounded-2xl border border-line/50 bg-surface-container shadow-sm">
+              <div className="relative aspect-[3/4]">
+                {loading ? (
+                  <div className="absolute inset-0 grid place-items-center text-sm text-muted">
+                    Loading preview…
+                  </div>
+                ) : photo ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo.dataUrl}
+                      alt="Watermarked passport photo preview"
+                      className="absolute inset-0 h-full w-full object-cover object-top"
+                    />
+                    <div className="absolute inset-0 grid place-items-center bg-ink-strong/15">
+                      <span className="-rotate-12 font-display text-lg font-semibold tracking-[0.2em] text-white/85 drop-shadow">
+                        PREVIEW
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+                    <p className="font-display text-lg font-bold text-ink-strong">No photo yet</p>
+                    <p className="text-sm leading-6 text-muted">
+                      Capture or upload a photo in the biometric studio first.
+                    </p>
+                    <Link
+                      href="/order/new/camera"
+                      className="cursor-pointer text-sm font-semibold text-teal hover:text-ink-strong"
+                    >
+                      Go to camera
+                    </Link>
+                  </div>
+                )}
               </div>
-            ) : photo ? (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo.dataUrl}
-                  alt="Watermarked passport photo preview"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 grid place-items-center bg-ink-strong/20">
-                  <span className="-rotate-12 font-display text-xl font-semibold tracking-[0.2em] text-white/80 drop-shadow">
-                    PREVIEW
-                  </span>
-                </div>
-              </>
-            ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-                <p className="font-display text-lg font-bold text-ink-strong">No photo yet</p>
-                <p className="text-sm text-muted">
-                  Capture or upload a photo in the biometric studio first.
-                </p>
-                <Link
-                  href="/order/new/camera"
-                  className="cursor-pointer text-sm font-semibold text-teal hover:text-ink-strong"
-                >
-                  Go to camera
-                </Link>
-              </div>
-            )}
+            </div>
           </div>
-          <p className="border-t border-line/40 px-4 py-3 text-center text-xs text-muted">
+          <p className="border-t border-line/40 bg-white px-6 py-3.5 text-center text-xs font-medium text-muted sm:px-8">
             Watermarked preview · clean file unlocks after payment
           </p>
         </div>
 
-        <div className="panel rounded-xl p-6">
+        {/* Summary + pay */}
+        <div className="flex min-w-0 flex-col justify-center px-6 py-8 sm:px-8 sm:py-10 lg:px-10 xl:px-12">
           <span className="label-kicker">Step 05</span>
-          <h1 className="mt-2 font-display text-2xl font-bold text-ink-strong">
+          <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink-strong md:text-[1.75rem]">
             Verification & pay
           </h1>
-          <p className="mt-1 text-sm text-muted">Confirm details, then unlock with Ziina.</p>
-          <div className="mt-6 space-y-3 border-y border-line/40 py-4 text-sm">
-            <div className="flex justify-between">
-              <span className="text-muted">Document</span>
-              <span className="font-semibold text-ink-strong">
-                {document.name} · {document.size}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted">Background</span>
-              <span className="font-semibold text-ink-strong">{document.background}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted">Applicant</span>
-              <span className="max-w-[60%] truncate text-right font-semibold text-ink-strong">
-                {applicant?.fullName ?? "—"}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted">Retakes</span>
-              <span className="font-semibold text-ink-strong">1 free included</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted">Pack</span>
-              <span className="font-semibold text-ink-strong">AED {pack.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted">VAT</span>
-              <span className="font-semibold text-ink-strong">AED {vat.toFixed(2)}</span>
-            </div>
-            <div className="flex items-baseline justify-between pt-1">
-              <span className="font-semibold text-ink">Total</span>
-              <span className="font-display text-2xl font-bold text-ink-strong">
+          <p className="mt-1.5 text-sm leading-6 text-muted">
+            Confirm details, then unlock with Ziina.
+          </p>
+
+          <dl className="mt-7 divide-y divide-line/40 border-y border-line/40">
+            {rows.map((row) => (
+              <div
+                key={row.label}
+                className="flex items-start justify-between gap-4 py-3 text-sm"
+              >
+                <dt className="shrink-0 text-muted">{row.label}</dt>
+                <dd className="max-w-[65%] text-right font-semibold text-ink-strong">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+            <div className="flex items-baseline justify-between gap-4 py-4">
+              <dt className="text-base font-semibold text-ink">Total</dt>
+              <dd className="font-display text-2xl font-bold text-ink-strong">
                 AED {priceAed.toFixed(2)}
-              </span>
+              </dd>
             </div>
-          </div>
+          </dl>
+
           <Button
-            className="mt-6 w-full"
+            className="mt-7 w-full"
             disabled={!photo || !applicant || paying}
             onClick={handlePay}
             withArrow={false}
@@ -145,6 +147,7 @@ export function PreviewCheckout() {
             <Lock size={16} />
             {paying ? "Creating order…" : `Pay with Ziina · AED ${priceAed.toFixed(2)}`}
           </Button>
+
           {!photo ? (
             <p className="mt-3 text-center text-xs text-warn">Add a photo before payment</p>
           ) : !applicant ? (
@@ -155,7 +158,7 @@ export function PreviewCheckout() {
               </Link>
             </p>
           ) : (
-            <p className="mt-3 text-center text-xs text-muted">
+            <p className="mt-3 text-center text-xs leading-5 text-muted">
               Price and rules come from the admin country master. Issuing authorities make the final
               acceptance decision.
             </p>

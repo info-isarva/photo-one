@@ -18,7 +18,7 @@ export function WizardStepper({ current }: { current: number }) {
       aria-label="Order progress"
       className="w-full border-b border-teal/10 bg-gradient-to-b from-azure-soft/80 via-surface-low to-surface"
     >
-      <div className="mx-auto max-w-5xl px-4 pb-6 pt-8 sm:px-6 sm:pb-7 sm:pt-10 lg:px-8">
+      <div className="mx-auto max-w-[1200px] px-4 pb-6 pt-8 sm:px-6 sm:pb-7 sm:pt-10 lg:px-10">
         <ol className="grid grid-cols-5">
           {steps.map((step, i) => {
             const done = i < current;
