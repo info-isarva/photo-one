@@ -171,15 +171,15 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* KPI strip — one row on desktop */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* KPI strip — equal width full row on desktop */}
+      <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((card) => {
           const Icon = card.icon;
           return (
             <article
               key={card.label}
               className={cn(
-                "rounded-2xl border border-[#e2e8f0] border-l-4 bg-white p-5",
+                "min-w-0 rounded-2xl border border-[#e2e8f0] border-l-4 bg-white p-5",
                 card.accent,
               )}
             >
@@ -209,7 +209,7 @@ export default function AdminDashboardPage() {
         <p className="mt-2 text-base text-[#334155]">
           Live studio → rules → checkout → admin queue
         </p>
-        <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-5 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
             "Country + guidelines",
             "Live biometric scan",
