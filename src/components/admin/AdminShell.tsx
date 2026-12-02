@@ -292,7 +292,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-30 border-b border-[#e2e8f0] bg-white/95 backdrop-blur">
-            <div className="flex h-14 items-center gap-3 px-4 md:px-6">
+            <div className="flex h-14 items-center gap-3 px-3 md:px-4 lg:px-5">
               <button
                 type="button"
                 className="grid h-9 w-9 place-items-center rounded-lg border border-[#e2e8f0] text-[#334155] lg:hidden"
@@ -353,8 +353,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </div>
           </header>
 
-          <main className="flex-1">
-            <div className="w-full px-4 py-5 md:px-6 md:py-6 xl:px-8">{children}</div>
+          <main className="min-w-0 flex-1">
+            <div className="w-full max-w-none px-3 py-4 md:px-4 md:py-5 lg:px-5 lg:py-6">
+              {children}
+            </div>
           </main>
         </div>
       </div>
