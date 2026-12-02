@@ -39,7 +39,7 @@ export function SiteFooter() {
     <>
       {/* Pre-footer CTA — light, separate from footer */}
       <section className="border-t border-line/40 bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-12">
+        <div className="mx-auto max-w-shell px-6 py-10 lg:px-12 lg:py-12">
           <div className="flex flex-col gap-5 rounded-2xl border border-line/50 bg-surface-low/60 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-7 md:py-7">
             <div className="max-w-xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-teal">
@@ -70,7 +70,7 @@ export function SiteFooter() {
       <footer className="footer-root relative bg-ink-strong text-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(13,148,136,0.22),transparent_55%)]" />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-14">
+        <div className="relative mx-auto max-w-shell px-6 py-12 lg:px-12 lg:py-14">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_0.9fr_1.1fr] lg:gap-8">
             <div>
               <Link href="/" className="inline-flex items-center gap-2.5">
@@ -197,7 +197,7 @@ export function SiteFooter() {
         </div>
 
         <div className="relative border-t border-white/10 bg-black/15">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-12">
+          <div className="mx-auto flex max-w-shell flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-12">
             <p className="text-[12px] text-white/50">
               © {new Date().getFullYear()} Photo One. All rights reserved.
             </p>

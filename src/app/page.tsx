@@ -14,7 +14,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -left-16 bottom-0 h-56 w-56 rounded-full bg-coral/20 blur-3xl" />
         <div className="pointer-events-none absolute left-1/3 top-8 h-40 w-40 rounded-full bg-teal/15 blur-2xl" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-12 lg:py-12">
+        <div className="relative mx-auto grid max-w-shell items-center gap-8 px-6 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-12 lg:py-12">
           <div className="anim-in space-y-4">
             <div className="inline-flex items-center gap-2 rounded-lg bg-white/80 px-3 py-1.5 text-ink-strong shadow-sm ring-1 ring-teal/15">
               <Scale size={16} className="text-teal" />
@@ -65,7 +65,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative border-t border-line/30 bg-white/55">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3 text-xs text-muted lg:px-12">
+          <div className="mx-auto flex max-w-shell flex-wrap items-center justify-between gap-3 px-6 py-3 text-xs text-muted lg:px-12">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
               <span className="text-ink-strong">Pay securely with Ziina</span>
               <span className="text-line">·</span>
@@ -86,7 +86,7 @@ export default function HomePage() {
 
       {/* How */}
       <section id="how" className="border-y border-line/40 bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-7xl space-y-10 px-6 lg:px-12">
+        <div className="mx-auto max-w-shell space-y-10 px-6 lg:px-12">
           <div className="mx-auto max-w-xl text-center">
             <span className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-teal">
               How it works
@@ -102,7 +102,7 @@ export default function HomePage() {
 
       {/* Countries */}
       <section id="countries" className="bg-surface py-16 md:py-20">
-        <div className="mx-auto max-w-7xl space-y-10 px-6 lg:px-12">
+        <div className="mx-auto max-w-shell space-y-10 px-6 lg:px-12">
           <div className="mx-auto max-w-xl text-center">
             <span className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-teal">
               Destinations
@@ -121,7 +121,7 @@ export default function HomePage() {
 
       {/* Pricing */}
       <section id="pricing" className="bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-7xl space-y-10 px-6 lg:px-12">
+        <div className="mx-auto max-w-shell space-y-10 px-6 lg:px-12">
           <div className="mx-auto max-w-xl text-center">
             <span className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-teal">
               Pricing

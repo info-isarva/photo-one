@@ -21,7 +21,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 border-b border-line/30 bg-white shadow-[0_1px_8px_rgba(10,37,64,0.04)]">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6 lg:px-12">
+      <div className="mx-auto flex h-20 max-w-shell items-center justify-between gap-4 px-6 lg:px-12">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-md bg-gradient-to-br from-teal to-azure text-[11px] font-bold text-white">
