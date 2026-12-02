@@ -308,10 +308,10 @@ export function LiveCamera() {
     <div className="grid items-start gap-6 lg:grid-cols-12">
       {/* Photo taking — sticky on desktop while right column scrolls */}
       <div className="flex min-w-0 flex-col gap-4 lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
-        <div className="panel flex flex-col gap-4 rounded-xl p-6">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2.5 w-2.5">
+        <div className="panel flex flex-col gap-3 overflow-visible rounded-2xl p-3 sm:gap-4 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-2 sm:items-center sm:gap-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
                 <span
                   className={cn(
                     "absolute inline-flex h-full w-full animate-ping rounded-full opacity-75",
@@ -325,11 +325,12 @@ export function LiveCamera() {
                   )}
                 />
               </span>
-              <h2 className="font-display text-base font-bold text-ink-strong">
-                Consular Viewfinder (ICAO Doc 9303)
+              <h2 className="font-display text-sm font-bold leading-snug text-ink-strong sm:text-base">
+                <span className="sm:hidden">Consular Viewfinder</span>
+                <span className="hidden sm:inline">Consular Viewfinder (ICAO Doc 9303)</span>
               </h2>
             </div>
-            <span className="rounded-full bg-surface-container px-2.5 py-0.5 text-xs font-medium text-ink-strong">
+            <span className="rounded-full bg-surface-container px-2.5 py-1 text-[11px] font-medium text-ink-strong sm:text-xs">
               {scannerLoading
                 ? "Loading scanner…"
                 : ready && !photo
@@ -338,7 +339,7 @@ export function LiveCamera() {
             </span>
           </div>
 
-          <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg bg-surface-container">
+          <div className="relative flex aspect-[3/4] min-h-[min(58vh,420px)] w-full items-center justify-center overflow-hidden rounded-xl bg-surface-container sm:aspect-[4/3] sm:min-h-0 sm:rounded-lg">
             <div className="absolute inset-0 bg-[radial-gradient(#dfe9fa_1px,transparent_1px)] [background-size:16px_16px] opacity-70" />
 
             {photo ? (
@@ -426,16 +427,18 @@ export function LiveCamera() {
             ) : null}
 
             {!ready && !photo && (
-              <div className="relative z-10 flex max-w-xs flex-col items-center gap-2 rounded-xl bg-white/80 p-4 text-center shadow-sm backdrop-blur-sm">
-                <Video size={32} className="text-navy" />
-                <p className="font-display text-lg font-bold text-ink-strong">Align Head Within Oval</p>
-                <p className="text-xs text-muted">
-                  Live scan will coach distance, eye level, and pose once the camera opens.
+              <div className="absolute inset-x-3 bottom-14 z-10 mx-auto flex max-w-[280px] flex-col items-center gap-1.5 rounded-xl bg-white/90 px-3 py-3 text-center shadow-sm backdrop-blur-sm sm:relative sm:inset-auto sm:bottom-auto sm:max-w-xs sm:gap-2 sm:p-4">
+                <Video size={28} className="text-navy sm:h-8 sm:w-8" />
+                <p className="font-display text-base font-bold text-ink-strong sm:text-lg">
+                  Align head within oval
+                </p>
+                <p className="text-[11px] leading-4 text-muted sm:text-xs sm:leading-5">
+                  Live scan coaches distance, eye level, and pose after you open the camera.
                 </p>
               </div>
             )}
 
-            <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded bg-navy px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+            <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-md bg-navy px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white">
               <span
                 className={cn("h-1.5 w-1.5 rounded-full", live.ready ? "bg-success" : "bg-coral")}
               />
@@ -453,21 +456,27 @@ export function LiveCamera() {
             <div className="rounded-lg bg-warn-soft px-4 py-3 text-sm text-warn">{error}</div>
           ) : null}
 
-          <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+          <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:gap-3">
             {photo ? (
               <>
-                <Button variant="navy" className="flex-1" onClick={retake} disabled={busy || fixing}>
-                  <RefreshCw size={18} />
+                <Button
+                  variant="navy"
+                  className="h-12 w-full min-h-12 flex-1 text-base sm:h-11 sm:min-h-11 sm:text-sm"
+                  onClick={retake}
+                  disabled={busy || fixing}
+                  withArrow={false}
+                >
+                  <RefreshCw size={20} className="shrink-0" />
                   Retake / replace
                 </Button>
                 <Button
                   variant="outline"
-                  className="flex-1"
+                  className="h-12 w-full min-h-12 flex-1 text-base sm:h-11 sm:min-h-11 sm:text-sm"
                   onClick={() => void reapplyRules()}
                   disabled={busy || fixing}
                   withArrow={false}
                 >
-                  <Sparkles size={18} />
+                  <Sparkles size={20} className="shrink-0" />
                   {fixing ? "Applying rules…" : "Re-apply document rules"}
                 </Button>
               </>
@@ -475,19 +484,22 @@ export function LiveCamera() {
               <>
                 <Button
                   variant="navy"
-                  className="flex-1"
+                  className="h-12 w-full min-h-12 flex-1 text-base sm:h-11 sm:min-h-11 sm:text-sm"
                   disabled={busy}
+                  withArrow={false}
                   onClick={() => {
                     setError(null);
                     setStarted(true);
                   }}
                 >
-                  <Camera size={18} />
-                  Open Camera & Calibrate
+                  <Camera size={20} className="shrink-0" />
+                  <span className="sm:hidden">Open camera</span>
+                  <span className="hidden sm:inline">Open Camera & Calibrate</span>
                 </Button>
-                <label className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line/60 bg-surface-low px-6 text-sm font-semibold text-ink-strong transition hover:bg-surface-container">
-                  <Upload size={18} />
-                  Or upload existing photo
+                <label className="box-border inline-flex h-12 min-h-12 w-full flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line/60 bg-surface-low px-4 text-base font-semibold leading-none text-ink-strong transition hover:bg-surface-container sm:h-11 sm:min-h-11 sm:px-6 sm:text-sm">
+                  <Upload size={20} className="shrink-0" />
+                  <span className="sm:hidden">Upload photo</span>
+                  <span className="hidden sm:inline">Or upload existing photo</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -504,17 +516,18 @@ export function LiveCamera() {
               <>
                 <Button
                   variant="coral"
-                  className="flex-1"
+                  className="h-12 w-full min-h-12 flex-1 text-base sm:h-11 sm:min-h-11 sm:text-sm"
                   disabled={busy || !ready}
                   withArrow={false}
                   onClick={captureFrame}
                 >
-                  <Camera size={18} />
+                  <Camera size={20} className="shrink-0" />
                   {busy ? "Capturing…" : live.ready ? "Capture photo" : "Capture anyway"}
                 </Button>
-                <label className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line/60 bg-surface-low px-6 text-sm font-semibold text-ink-strong transition hover:bg-surface-container">
-                  <Upload size={18} />
-                  Or upload existing photo
+                <label className="box-border inline-flex h-12 min-h-12 w-full flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line/60 bg-surface-low px-4 text-base font-semibold leading-none text-ink-strong transition hover:bg-surface-container sm:h-11 sm:min-h-11 sm:px-6 sm:text-sm">
+                  <Upload size={20} className="shrink-0" />
+                  <span className="sm:hidden">Upload photo</span>
+                  <span className="hidden sm:inline">Or upload existing photo</span>
                   <input
                     type="file"
                     accept="image/*"
