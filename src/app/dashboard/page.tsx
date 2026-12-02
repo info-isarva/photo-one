@@ -71,7 +71,7 @@ export default function DashboardPage() {
   return (
     <div className="bg-surface">
       <section className="border-b border-line/40 bg-white">
-        <div className="mx-auto max-w-shell px-6 py-4 lg:px-12 lg:py-5">
+        <div className="mx-auto max-w-[1600px] px-6 py-4 lg:px-12 lg:py-5">
           <div className="relative overflow-hidden rounded-2xl border border-line/40 bg-ink-strong shadow-sm">
             <Image
               src="/how/pricing-visual.jpg"
@@ -123,7 +123,7 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-shell px-6 py-8 lg:px-12 lg:py-10">
+      <section className="mx-auto max-w-[1600px] px-6 py-8 lg:px-12 lg:py-10">
         <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-teal">
