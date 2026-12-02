@@ -57,8 +57,8 @@ export function HeroCapture() {
   }, []);
 
   return (
-    <div className="anim-in relative mx-auto w-full max-w-md lg:max-w-none">
-      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-azure/30 via-teal/15 to-coral/20 blur-2xl" />
+    <div className="anim-in relative mx-auto w-full max-w-md overflow-hidden lg:max-w-none lg:overflow-visible">
+      <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-azure/30 via-teal/15 to-coral/20 blur-2xl lg:-inset-6" />
 
       <div className="overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_20px_50px_-24px_rgba(14,116,144,0.45)]">
         <div className="flex items-center justify-between border-b border-line/40 bg-gradient-to-r from-azure-soft to-white px-4 py-3">

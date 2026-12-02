@@ -106,11 +106,11 @@ export function CountryGrid() {
   const loop = [...countries, ...countries];
 
   return (
-    <div className="country-marquee relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden">
+    <div className="country-marquee relative w-full overflow-x-hidden">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent sm:w-24" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent sm:w-24" />
 
-      <div className="country-marquee-track flex w-max gap-4 py-3 pl-6">
+      <div className="country-marquee-track flex w-max gap-4 py-3 pl-6 pr-6">
         {loop.map((c, i) => (
           <CountryCard key={`${c.code}-${i}`} c={c} />
         ))}

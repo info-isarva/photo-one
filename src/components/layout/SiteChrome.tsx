@@ -15,7 +15,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-[calc(100vh-280px)] pt-20">{children}</main>
+      <main className="min-h-[calc(100vh-280px)] overflow-x-hidden pt-20">{children}</main>
       <SiteFooter />
     </>
   );

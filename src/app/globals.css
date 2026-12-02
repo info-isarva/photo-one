@@ -62,6 +62,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 button:not(:disabled),
@@ -93,6 +94,7 @@ body {
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 15px;
   line-height: 22px;
+  overflow-x: hidden;
 }
 
 h1,

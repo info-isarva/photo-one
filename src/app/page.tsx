@@ -101,8 +101,8 @@ export default function HomePage() {
       </section>
 
       {/* Countries */}
-      <section id="countries" className="bg-surface py-16 md:py-20">
-        <div className="mx-auto max-w-[1600px] space-y-10 px-6 lg:px-12">
+      <section id="countries" className="overflow-x-hidden bg-surface py-16 md:py-20">
+        <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
           <div className="mx-auto max-w-xl text-center">
             <span className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-teal">
               Destinations
@@ -114,7 +114,8 @@ export default function HomePage() {
               Pick a destination — photo size and background rules load automatically.
             </p>
           </div>
-
+        </div>
+        <div className="mt-10">
           <CountryGrid />
         </div>
       </section>
