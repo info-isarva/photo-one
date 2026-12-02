@@ -1,103 +1,142 @@
-import Image from "next/image";
+import { ArrowRight, Scale } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { CountryGrid } from "@/components/home/CountryGrid";
+import { HeroCapture } from "@/components/home/HeroCapture";
+import { HowSteps } from "@/components/home/HowSteps";
+import { PricingPlans } from "@/components/home/PricingPlans";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div>
+      {/* Hero — compact split: copy + animated studio */}
+      <section className="relative overflow-hidden border-b border-line/40">
+        <div className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-azure/25 blur-3xl" />
+        <div className="pointer-events-none absolute -left-16 bottom-0 h-56 w-56 rounded-full bg-coral/20 blur-3xl" />
+        <div className="pointer-events-none absolute left-1/3 top-8 h-40 w-40 rounded-full bg-teal/15 blur-2xl" />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-12 lg:py-12">
+          <div className="anim-in space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-lg bg-white/80 px-3 py-1.5 text-ink-strong shadow-sm ring-1 ring-teal/15">
+              <Scale size={16} className="text-teal" />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-teal">
+                Photo One · UAE ICP & ICAO Doc 9303
+              </span>
+            </div>
+            <h1 className="font-display text-[clamp(1.9rem,3.8vw,2.75rem)] font-bold leading-[1.12] text-ink-strong">
+              Passport & visa photos,{" "}
+              <span className="bg-gradient-to-r from-teal to-azure bg-clip-text text-transparent">
+                guided live
+              </span>
+              .
+            </h1>
+            <p className="max-w-md text-base leading-7 text-muted">
+              Real-time oval guidance, country rules, watermarked preview — then unlock with Ziina.
+            </p>
+            <div className="inline-flex max-w-full flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <Button href="/order/new">Start order</Button>
+                <Button href="#countries" variant="outline" withArrow>
+                  Check country requirements
+                </Button>
+              </div>
+              <div className="flex w-full items-center justify-between rounded-xl border border-teal/15 bg-white/80 px-1 py-1 shadow-sm backdrop-blur-sm">
+                {[
+                  { v: "120+", l: "countries", tone: "text-teal" },
+                  { v: "HD", l: "print file", tone: "text-ink-strong" },
+                  { v: "1", l: "free retake", tone: "text-coral-deep" },
+                ].map((s, i) => (
+                  <div
+                    key={s.l}
+                    className={`flex flex-1 items-baseline justify-center gap-1.5 px-2 py-1.5 ${
+                      i > 0 ? "border-l border-line/50" : ""
+                    }`}
+                  >
+                    <span className={`font-display text-sm font-bold ${s.tone}`}>{s.v}</span>
+                    <span className="text-xs font-medium text-muted">{s.l}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="anim-float">
+            <HeroCapture />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        <div className="relative border-t border-line/30 bg-white/55">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-3 text-xs text-muted lg:px-12">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
+              <span className="text-ink-strong">Pay securely with Ziina</span>
+              <span className="text-line">·</span>
+              <span>Preview before you unlock</span>
+              <span className="text-line">·</span>
+              <span>One free retake</span>
+            </div>
+            <a
+              href="#how"
+              className="inline-flex items-center gap-1 font-semibold text-teal hover:text-ink-strong"
+            >
+              How it works
+              <ArrowRight size={12} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* How */}
+      <section id="how" className="border-y border-line/40 bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-7xl space-y-10 px-6 lg:px-12">
+          <div className="mx-auto max-w-xl text-center">
+            <span className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-teal">
+              How it works
+            </span>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink-strong md:text-4xl">
+              Three clear steps
+            </h2>
+          </div>
+
+          <HowSteps />
+        </div>
+      </section>
+
+      {/* Countries */}
+      <section id="countries" className="bg-surface py-16 md:py-20">
+        <div className="mx-auto max-w-7xl space-y-10 px-6 lg:px-12">
+          <div className="mx-auto max-w-xl text-center">
+            <span className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-teal">
+              Destinations
+            </span>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink-strong md:text-4xl">
+              Supported countries
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Pick a destination — photo size and background rules load automatically.
+            </p>
+          </div>
+
+          <CountryGrid />
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-7xl space-y-10 px-6 lg:px-12">
+          <div className="mx-auto max-w-xl text-center">
+            <span className="inline-flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-teal">
+              Pricing
+            </span>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink-strong md:text-4xl">
+              Simple plans
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Preview first, then unlock with Ziina. One free retake included.
+            </p>
+          </div>
+
+          <PricingPlans />
+        </div>
+      </section>
     </div>
   );
 }
