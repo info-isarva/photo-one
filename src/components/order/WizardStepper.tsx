@@ -16,9 +16,9 @@ export function WizardStepper({ current }: { current: number }) {
   return (
     <nav
       aria-label="Order progress"
-      className="w-full border-b border-teal/10 bg-gradient-to-b from-azure-soft/80 via-surface-low to-surface"
+      className="w-full overflow-x-hidden border-b border-teal/10 bg-gradient-to-b from-azure-soft/80 via-surface-low to-surface"
     >
-      <div className="mx-auto max-w-[1200px] px-4 pb-6 pt-8 sm:px-6 sm:pb-7 sm:pt-10 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-3 pb-5 pt-7 sm:px-6 sm:pb-7 sm:pt-10 lg:px-10">
         <ol className="grid grid-cols-5">
           {steps.map((step, i) => {
             const done = i < current;
@@ -31,7 +31,7 @@ export function WizardStepper({ current }: { current: number }) {
             const circle = (
               <span
                 className={cn(
-                  "relative z-10 grid h-8 w-8 place-items-center rounded-full text-xs font-bold",
+                  "relative z-10 grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold sm:h-8 sm:w-8 sm:text-xs",
                   done && "bg-teal text-white",
                   active &&
                     "bg-coral text-white shadow-[0_6px_16px_-4px_rgba(255,109,77,0.55)]",
@@ -43,18 +43,22 @@ export function WizardStepper({ current }: { current: number }) {
             );
 
             const labels = (
-              <span className="mt-3 flex max-w-[7.5rem] flex-col items-center gap-0.5 px-1 sm:max-w-[9rem]">
+              <span className="mt-2 flex w-full min-w-0 flex-col items-center gap-0.5 px-0.5 sm:mt-3 sm:px-1">
                 <span
                   className={cn(
-                    "text-[10px] font-bold uppercase tracking-[0.14em]",
+                    "max-w-full truncate text-center text-[9px] font-bold uppercase tracking-[0.08em] sm:text-[10px] sm:tracking-[0.14em]",
                     active ? "text-coral-deep" : "text-muted",
                   )}
                 >
-                  {active ? "In progress" : `Step ${String(i + 1).padStart(2, "0")}`}
+                  {/* Short on mobile so 5 columns stay centered */}
+                  <span className="sm:hidden">{active ? "Now" : `Step ${i + 1}`}</span>
+                  <span className="hidden sm:inline">
+                    {active ? "In progress" : `Step ${String(i + 1).padStart(2, "0")}`}
+                  </span>
                 </span>
                 <span
                   className={cn(
-                    "text-center text-xs font-semibold leading-tight sm:text-sm",
+                    "w-full truncate text-center text-[11px] font-semibold leading-tight sm:text-sm",
                     active || done ? "text-ink-strong" : "text-muted",
                   )}
                 >
@@ -67,7 +71,7 @@ export function WizardStepper({ current }: { current: number }) {
             const content = clickable ? (
               <Link
                 href={step.href}
-                className="relative z-10 flex cursor-pointer flex-col items-center outline-none"
+                className="relative z-10 flex w-full min-w-0 cursor-pointer flex-col items-center outline-none"
                 aria-label={`Go back to ${step.full}`}
               >
                 <span className="transition group-hover:scale-105 hover:scale-105">
@@ -77,7 +81,7 @@ export function WizardStepper({ current }: { current: number }) {
               </Link>
             ) : (
               <div
-                className="relative z-10 flex flex-col items-center"
+                className="relative z-10 flex w-full min-w-0 flex-col items-center"
                 aria-current={active ? "step" : undefined}
               >
                 {circle}
@@ -89,14 +93,13 @@ export function WizardStepper({ current }: { current: number }) {
               <li
                 key={step.href}
                 className={cn(
-                  "relative flex flex-col items-center",
+                  "relative flex min-w-0 flex-col items-center",
                   upcoming && "opacity-55",
                 )}
               >
-                {/* Left half of connector — joins previous circle to this one */}
                 {i > 0 ? (
                   <div
-                    className="pointer-events-none absolute left-0 right-1/2 top-4 h-0.5 -translate-y-1/2"
+                    className="pointer-events-none absolute left-0 right-1/2 top-3.5 h-0.5 -translate-y-1/2 sm:top-4"
                     aria-hidden
                   >
                     <div className="absolute inset-0 bg-line/70" />
@@ -109,10 +112,9 @@ export function WizardStepper({ current }: { current: number }) {
                   </div>
                 ) : null}
 
-                {/* Right half — joins this circle to the next */}
                 {i < steps.length - 1 ? (
                   <div
-                    className="pointer-events-none absolute left-1/2 right-0 top-4 h-0.5 -translate-y-1/2"
+                    className="pointer-events-none absolute left-1/2 right-0 top-3.5 h-0.5 -translate-y-1/2 sm:top-4"
                     aria-hidden
                   >
                     <div className="absolute inset-0 bg-line/70" />
